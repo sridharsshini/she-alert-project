@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Helpline - SheAlert</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background: linear-gradient(125deg, #ebf8fd 0%, #f7f7ff 40%, #eae2f8 100%);
+      font-family: 'Montserrat', 'Lato', Arial, sans-serif;
+      color: #2a3950;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: linear-gradient(90deg, #415383 0%, #5f72be 100%);
+      box-shadow: 0 2px 16px rgba(32, 42, 88, 0.13);
+      padding: 15px 0;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    .navbar .nav-link,
+    .navbar-brand {
+      color: #e0e4f7 !important;
+      font-weight: 600;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 1.1rem;
+      margin-left: 15px;
+    }
+
+    .navbar .nav-link:hover {
+      color: #ffb25e !important;
+    }
+
+    .feature-section {
+      max-width: 950px;
+      margin: 4rem auto 6rem;
+      padding: 0 1rem;
+    }
+
+    .feature-section .text-center h2 {
+      font-weight: 700;
+      color: #415383;
+      font-size: 2.3rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-section .text-center p {
+      color: #5b647c;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #eaf6ff 0%, #f7f7fa 90%);
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05), 0 2px 7px rgba(103, 122, 255, 0.11);
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 48px rgba(67, 100, 255, 0.12), 0 4px 15px rgba(75, 106, 255, 0.15);
+      background: linear-gradient(125deg, #d5e2ff 30%, #f0f2ff 95%);
+    }
+
+    .feature-card i {
+      font-size: 46px;
+      color: #415383;
+      margin-bottom: 1.2rem;
+      transition: color 0.3s ease;
+      filter: drop-shadow(0 1px 1px rgba(65, 83, 131, 0.55));
+    }
+
+    .feature-card:hover i {
+      color: #ffb25e;
+      filter: drop-shadow(0 2px 3px rgba(255, 178, 94, 0.8));
+    }
+
+    .feature-card h4 {
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #415383;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: #545f7b;
+      font-size: 1.02rem;
+    }
+
+    .feature-content {
+      display: none;
+      text-align: left;
+      margin-top: 1.2rem;
+      background: #f8faff;
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      font-size: 1rem;
+      color: #2a3950;
+      box-shadow: inset 0 0 8px #d0dbffcc;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    .feature-card.active .feature-content {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scaleY(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    footer {
+      background: linear-gradient(90deg, #415383 0%, #5f72be 100%);
+      color: #fff;
+      padding: 1.5rem 0;
+      text-align: center;
+      margin-top: auto;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 -2px 12px rgba(32, 42, 88, 0.11);
+    }
+
+    .floating-icon {
+      position: fixed;
+      bottom: 100px;
+      right: 40px;
+      width: 62px;
+      height: 62px;
+      background: linear-gradient(135deg, #4e66c1 70%, #798fe8 100%);
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 18px rgba(64, 100, 200, 0.23);
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.23s, background 0.23s;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .floating-icon:hover {
+      background: linear-gradient(135deg, #415383 70%, #ffb25e 100%);
+      transform: scale(1.11);
+    }
+
+    .floating-icon i {
+      font-size: 29px;
+      filter: drop-shadow(0 2px 6px #ffdbb0);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .success-message {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #28a745;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      font-size: 16px;
+      font-weight: bold;
+      display: none;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">She Alert</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="chat_bot">Chat Bot</a></li>
+          <li class="nav-item"><a class="nav-link" href="helpline">Helpline</a></li>
+          <li class="nav-item"><a class="nav-link" href="/">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {% if email %}
+  <div id="successMessage" class="success-message">
+    {{ email }}
+  </div>
+  {% endif %}
+
+  <!-- Floating Amazon Icon -->
+  <a href="https://www.amazon.in/" class="floating-icon" title="Go to Amazon">
+    <i class="fas fa-shopping-cart"></i>
+  </a>
+
+  <section class="feature-section container">
+    <div class="text-center mb-5">
+      <h2>Your Safety & Support</h2>
+      <p>Access help instantly — tap a section to learn more.</p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+      <div class="col-md-4">
+        <div class="feature-card" onclick="toggleFeature(this)">
+          <i class="fas fa-phone-alt"></i>
+          <h4>Emergency Contact</h4>
+          <p>Get quick access to trusted contacts and nearby police stations.</p>
+          <div class="feature-content">
+            <p><strong>Email:</strong> <a href="send_email1">{{ data[0] }}</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card" onclick="toggleFeature(this)">
+          <i class="fas fa-balance-scale"></i>
+          <h4>Legal Help</h4>
+          <p>Understand your rights and connect with verified legal advisors.</p>
+          <div class="feature-content">
+            <p><strong>Police:</strong> {{ data[1] }}</p>
+            <p><strong>Know your rights:</strong> Information on women’s protection laws.</p>
+            <p><strong>Free consultation:</strong> Access government and NGO legal support.</p>
+            <p><strong>Case tracking:</strong> Guidance on reporting and following up cases.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card" onclick="toggleFeature(this)">
+          <i class="fas fa-heartbeat"></i>
+          <h4>Emotional & Medical Support</h4>
+          <p>Find safe spaces for emotional care and medical assistance.</p>
+          <div class="feature-content">
+            <p><strong>Legal:</strong> {{ data[2] }}</p>
+            <p><strong>Medical:</strong> {{ data[3] }}</p>
+            <p><strong>24/7 counseling:</strong> Connect with trained counselors anonymously.</p>
+            <p><strong>Medical aid:</strong> Locate nearby hospitals and women’s clinics.</p>
+            <p><strong>Self-care resources:</strong> Tips for mental health and recovery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 SheAlert | Empower • Support • Protect</p>
+  </footer>
+
+  <script>
+    function toggleFeature(card) {
+      const allCards = document.querySelectorAll('.feature-card');
+      allCards.forEach(c => {
+        if (c !== card) c.classList.remove('active');
+      });
+      card.classList.toggle('active');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const successMessage = document.getElementById('successMessage');
+      if (successMessage) {
+        successMessage.style.display = 'block';
+        setTimeout(() => {
+          successMessage.style.opacity = '0';
+          successMessage.style.transition = 'opacity 0.5s ease';
+          setTimeout(() => {
+            successMessage.style.display = 'none';
+          }, 500);
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+
+</html>
